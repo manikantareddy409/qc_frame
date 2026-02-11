@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Quality Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ================= FIRST CONTAINER ================= -->
+<div class="container">
+    <a href="/">⬅ Upload another file</a>
+    <h2>Data Quality Report</h2>
+    <p><b>File:</b> {{ filename }}</p>
+
+    {% if results and results|length > 0 %}
+    <table class="dq-table">
+        <thead>
+            <tr>
+                {% for key in results[0].keys() %}
+                    <th>{{ key.replace('_', ' ') | title }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in results %}
+            <tr>
+                {% for key, value in row.items() %}
+                    <td class="{% if key != 'column' and value > 0 %}warn{% else %}ok{% endif %}">
+                        {{ value }}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No data quality results available</p>
+    {% endif %}
+</div>
+
+<!-- ================= SECOND CONTAINER ================= -->
+<div class="container secondary">
+    <h2>Schema Validation Details</h2>
+
+    {% if schema and schema|length > 0 %}
+        <ul class="schema-issues">
+            {% for issue in schema %}
+                <li>{{ issue }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="success">✅ No schema issues detected</p>
+    {% endif %}
+</div>
+
+<!-- ================= SECOND CONTAINER ================= -->
+
+<div class="container count">
+    <h2>Record Count Validation</h2>
+
+    {% if count_record_ret %}
+        <p class="count-message">{{ count_record_ret }}</p>
+    {% else %}
+        <p class="success">✅ Record count validation passed</p>
+    {% endif %}
+</div>
+
+<!-- ================= Date CONTAINER ================= -->
+
+<div class="container dateformate">
+
+ <h2> Date Formate Validator</h2>
+    {% if records and records|length > 0 %}
+<table class="dq-table">
+    <tr>
+        {% for col in columns %}
+        <th>{{ col }}</th>
+        {% endfor %}
+    </tr>
+
+    {% for row in records %}
+    <tr>
+        {% for col in columns %}
+        <td>
+            {% if row[col] is none %}
+                <span class="error">NULL</span>
+            {% else %}
+                {{ row[col] }}
+            {% endif %}
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+
+{% else %}
+<p>No records found ✅</p>
+{% endif %}
+</table>
+</div>
+
+
+<!-- ================= Date CONTAINER ================= -->
+
+<div class="container duplicate">
+
+<h2>Duplicate Data Validator</h2>
+
+    {% if records and records|length > 0 %}
+<table class="dq-table">
+    <tr>
+        {% for col in dulicate_columns %}
+        <th>{{ col }}</th>
+        {% endfor %}
+    </tr>
+
+    {% for row in duplicate_data %}
+    <tr>
+        {% for col in dulicate_columns %}
+        <td>
+            {% if row[col] is none %}
+                <span class="error">NULL</span>
+            {% else %}
+                {{ row[col] }}
+            {% endif %}
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+
+{% else %}
+<p>No records found ✅</p>
+{% endif %}
+</table>
+</div>
+
+
+</body>
+</html>
