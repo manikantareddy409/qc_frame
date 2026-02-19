@@ -1,0 +1,13 @@
+pyproject.toml
+src/app.py
+src/nullZero.py
+src/UNKNOWN.egg-info/PKG-INFO
+src/UNKNOWN.egg-info/SOURCES.txt
+src/UNKNOWN.egg-info/dependency_links.txt
+src/UNKNOWN.egg-info/top_level.txt
+src/validators/DateFormateChecker.py
+src/validators/autoSchema.py
+src/validators/countRecords.py
+src/validators/dulicateData.py
+src/validators/fileType.py
+src/validators/null_zero_check.py
